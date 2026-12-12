@@ -79,8 +79,8 @@ public class JuegoJdbcRepository implements IJuegoRepository {
     @Override
     public List<Juego> buscarPorNombre(String texto) {
         List<JuegoEntity> juegosEntity = jdbc.query(
-                "SELECT id,nombre,categoria,precio_centimos,min_jugadores,max_jugadores, duracion_minutos FROM Juegos WHERE instr(nombre, ?) > 0 ORDER BY id ASC",
-                new JuegoRowMapper(), texto);
+                "SELECT id,nombre,categoria,precio_centimos,min_jugadores,max_jugadores, duracion_minutos FROM Juegos WHERE nombre LIKE ? ORDER BY id ASC",
+                new JuegoRowMapper(), "%" + texto + "%");
         List<Juego> juegos = new ArrayList<>();
 
         for (JuegoEntity entidad : juegosEntity) {
@@ -105,8 +105,8 @@ public class JuegoJdbcRepository implements IJuegoRepository {
     @Override
     public Optional<Juego> buscarMasBaratoParaGrupo(int jugadores, int maxMinutos) {
         List<JuegoEntity> juegosEntity = jdbc.query(
-                "SELECT id,nombre,categoria,precio_centimos,min_jugadores,max_jugadores, duracion_minutos FROM Juegos WHERE min_jugadores <= ? AND max_jugadores >= ? AND duracion_minutos <= ? ORDER BY precio_centimos ASC, id ASC LIMIT 1",
-                new JuegoRowMapper(), jugadores, jugadores, maxMinutos);
+                "SELECT id,nombre,categoria,precio_centimos,min_jugadores,max_jugadores, duracion_minutos FROM Juegos WHERE ? BETWEEN min_jugadores AND max_jugadores AND duracion_minutos <= ? ORDER BY precio_centimos ASC, id ASC LIMIT 1",
+                new JuegoRowMapper(), jugadores, maxMinutos);
         if (juegosEntity.isEmpty()) {
             return Optional.empty();
         }
