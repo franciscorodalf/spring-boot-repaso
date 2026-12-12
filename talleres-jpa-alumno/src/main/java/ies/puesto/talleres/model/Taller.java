@@ -26,6 +26,8 @@ public class Taller {
         this.minutosDeSesion = minutosDeSesion;
     }
 
+    
+
     public long getIdentificador() {
         return identificador;
     }

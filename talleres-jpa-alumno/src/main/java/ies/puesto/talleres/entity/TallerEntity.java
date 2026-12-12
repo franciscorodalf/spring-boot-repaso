@@ -39,7 +39,9 @@ public class TallerEntity {
     @Column(name = "duracion_minutos")
     private int duracionMinutos;
 
-    protected TallerEntity() {
+    
+
+    public TallerEntity() {
     }
 
     public TallerEntity(String nombre, String categoria, int precioCentimos,
