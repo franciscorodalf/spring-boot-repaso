@@ -1,7 +1,6 @@
 package ies.puesto.talleres.repository;
 
 import ies.puesto.talleres.entity.TallerEntity;
-import jakarta.transaction.Transactional;
 
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
