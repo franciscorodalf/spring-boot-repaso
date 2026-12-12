@@ -27,30 +27,33 @@ public class Taller {
     }
 
     public long getIdentificador() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return identificador;
     }
 
     public String getTitulo() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return titulo;
     }
 
     public String getCategoriaCultural() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return categoriaCultural;
     }
 
     public int getCosteEnCentimos() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return costeEnCentimos;
     }
 
     public int getParticipantesMinimos() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return participantesMinimos;
     }
 
     public int getParticipantesMaximos() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return participantesMaximos;
     }
 
     public int getMinutosDeSesion() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return minutosDeSesion;
     }
+
+    
+    
 }

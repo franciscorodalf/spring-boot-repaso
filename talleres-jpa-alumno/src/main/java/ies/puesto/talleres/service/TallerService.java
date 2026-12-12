@@ -4,6 +4,7 @@ import ies.puesto.talleres.model.DatosTaller;
 import ies.puesto.talleres.model.Taller;
 import ies.puesto.talleres.repository.ITallerRepository;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,7 +15,7 @@ public class TallerService implements ITallerService {
 
     private final ITallerRepository repository;
 
-    public TallerService(ITallerRepository repository) {
+    public TallerService(@Qualifier("")ITallerRepository repository) {
         this.repository = repository;
     }
 
