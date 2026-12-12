@@ -12,9 +12,11 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @Qualifier("discoRepository")
+@Transactional(readOnly = true)
 public class DiscoOrmRepository implements IDiscoRepository {
     private final IDiscoJpaRepository jpa;
 
@@ -39,17 +41,19 @@ public class DiscoOrmRepository implements IDiscoRepository {
     }
 
     @Override
+    @Transactional
     public Disco crear(DatosDisco datos) {
         DiscoEntity discoEntity = jpa.save(DiscoEntityMapper.toEntity(datos));
         return DiscoEntityMapper.toDomain(discoEntity);
     }
 
     @Override
+    @Transactional
     public Optional<Disco> actualizar(long id, DatosDisco datos) {
         if (jpa.findById(id).isEmpty()) {
             return Optional.empty();
         }
-    
+
         Disco disco = DiscoDominioMapper.aDisco(id, datos);
         DiscoEntity discoEntity = jpa.save(DiscoEntityMapper.toEntity(disco));
         return Optional.of(DiscoEntityMapper.toDomain(discoEntity));
@@ -57,8 +61,9 @@ public class DiscoOrmRepository implements IDiscoRepository {
     }
 
     @Override
+    @Transactional
     public boolean eliminar(long id) {
-        if (jpa.findById(id).isEmpty()) {
+        if (!jpa.findById(id).isEmpty()) {
             return false;
         }
         jpa.deleteById(id);
@@ -78,10 +83,9 @@ public class DiscoOrmRepository implements IDiscoRepository {
 
     @Override
     public List<Disco> buscarPorGeneroYAnios(String genero, int desde, int hasta) {
-               throw new UnsupportedOperationException("Pendiente de implementar");
+        throw new UnsupportedOperationException("Pendiente de implementar");
 
     }
-    
 
     @Override
     public Optional<Disco> buscarMasBaratoDeArtista(String artista) {
