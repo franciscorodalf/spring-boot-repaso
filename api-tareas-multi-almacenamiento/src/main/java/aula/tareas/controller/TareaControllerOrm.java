@@ -33,9 +33,7 @@ public class TareaControllerOrm {
         this.servicio = servicio;
     }
 
-    @Operation(summary = "Listar todas las tareas")
-    @ApiResponse(responseCode = "200", description = "Lista de tareas, vacía si no hay ninguna")
-    @GetMapping
+    
     public List<TareaResponse> listar() {
         return servicio.listar().stream().map(TareaMapperApi::toResponse).toList();
     }
